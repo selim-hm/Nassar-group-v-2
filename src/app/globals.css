@@ -1,0 +1,405 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ================= Fonts ================= */
+@font-face {
+  font-family: "Thmanyah Serif Display";
+  src: url("/fonts/thmanyah/thmanyahserifdisplay-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Thmanyah Serif Display";
+  src: url("/fonts/thmanyah/thmanyahserifdisplay-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Thmanyah Serif Display";
+  src: url("/fonts/thmanyah/thmanyahserifdisplay-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Thmanyah Serif Display";
+  src: url("/fonts/thmanyah/thmanyahserifdisplay-Black.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Shamel Sans";
+  src: url("/fonts/shamel/ShamelSansOne-Book.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Shamel Sans";
+  src: url("/fonts/shamel/ShamelSansOne-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Rubik";
+  src: url("/fonts/rubik/Rubik-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0000-024F, U+2000-206F, U+20AC, U+2122, U+00AE;
+}
+@font-face {
+  font-family: "Rubik";
+  src: url("/fonts/rubik/Rubik-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+  unicode-range: U+0000-024F, U+2000-206F, U+20AC, U+2122, U+00AE;
+}
+@font-face {
+  font-family: "Rubik";
+  src: url("/fonts/rubik/Rubik-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+0000-024F, U+2000-206F, U+20AC, U+2122, U+00AE;
+}
+
+/* ================= Tokens =================
+   Brand: navy + gold taken from the "N" mark.
+   Navy #0F274C (logo), gold #D9B45A → #B8913A (logo gradient). */
+:root {
+  --navy-950: #071328;
+  --navy-900: #0b1c36;
+  --navy-800: #0f274c;
+  --navy-700: #1a3a66;
+  --navy-600: #2b4f80;
+  --gold-600: #8a6a1f; /* gold for text on light grounds (≥4.5:1) */
+  --gold-500: #b8913a;
+  --gold-400: #d9b45a;
+  --gold-300: #e8cf8f;
+  --gold-100: #f6eedb;
+
+  --color-primary: var(--navy-800);
+  --color-on-primary: #ffffff;
+  --color-secondary: var(--navy-700);
+  --color-accent: var(--gold-400);
+  --color-on-accent: var(--navy-900);
+  --color-accent-text: var(--gold-600);
+
+  --color-background: #ffffff;
+  --color-surface: #f4f6fa;
+  --color-surface-2: #e9edf4;
+  --color-line: rgba(15, 39, 76, 0.12);
+
+  --color-text-primary: #0d1a2e;
+  --color-text-secondary: #46566e;
+  --color-text-on-surface: #f3f6fb;
+  --color-text-accent-on-surface: var(--gold-300);
+
+  --shadow-card: 0 1px 2px rgba(11, 28, 54, 0.06), 0 12px 32px -12px rgba(11, 28, 54, 0.18);
+  --shadow-lift: 0 2px 4px rgba(11, 28, 54, 0.08), 0 24px 48px -16px rgba(11, 28, 54, 0.28);
+
+  --font-display: "Thmanyah Serif Display", "Shamel Sans", serif;
+  --font-body: "Rubik", "Shamel Sans", system-ui, sans-serif;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --header-h: 72px;
+}
+
+:root[data-theme="dark"] {
+  --color-primary: var(--gold-400);
+  --color-on-primary: var(--navy-950);
+  --color-secondary: #9bb6dd;
+  --color-accent: var(--gold-400);
+  --color-on-accent: var(--navy-950);
+  --color-accent-text: var(--gold-300);
+
+  --color-background: #07111f;
+  --color-surface: #0e1d33;
+  --color-surface-2: #142742;
+  --color-line: rgba(217, 180, 90, 0.16);
+
+  --color-text-primary: #eef3fa;
+  --color-text-secondary: #a9b8cf;
+  --color-text-on-surface: #eef3fa;
+  --color-text-accent-on-surface: var(--gold-300);
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 32px -12px rgba(0, 0, 0, 0.6);
+  --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.4), 0 24px 48px -16px rgba(0, 0, 0, 0.7);
+}
+
+@theme inline {
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --color-navy-950: #071328;
+  --color-navy-900: #0b1c36;
+  --color-navy-800: #0f274c;
+  --color-navy-700: #1a3a66;
+  --color-gold-600: #8a6a1f;
+  --color-gold-500: #b8913a;
+  --color-gold-400: #d9b45a;
+  --color-gold-300: #e8cf8f;
+  --color-gold-100: #f6eedb;
+}
+
+/* ================= Base ================= */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 16px);
+  background-color: var(--color-background);
+  color-scheme: light;
+  -webkit-text-size-adjust: 100%;
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--color-background);
+  color: var(--color-text-primary);
+  line-height: 1.75;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display);
+  text-wrap: balance;
+  line-height: 1.25;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* Theme switch: animate colors only on elements that opt in (cheap) */
+html.theme-transition,
+html.theme-transition *,
+html.theme-transition *::before,
+html.theme-transition *::after {
+  transition:
+    background-color 0.45s var(--ease-out),
+    border-color 0.45s var(--ease-out),
+    color 0.45s var(--ease-out) !important;
+}
+
+::selection {
+  background: var(--gold-400);
+  color: var(--navy-950);
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold-400);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+input,
+textarea,
+select {
+  caret-color: var(--gold-500);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--navy-700) transparent;
+}
+html[data-theme="dark"] * {
+  scrollbar-color: var(--gold-500) transparent;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.select-none {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Gold slash: the diagonal stroke of the logo "N" used as a section mark */
+.brand-slash {
+  display: inline-block;
+  width: 0.55em;
+  height: 0.9em;
+  background: linear-gradient(160deg, var(--gold-300), var(--gold-500));
+  clip-path: polygon(0 0, 38% 0, 100% 100%, 62% 100%);
+  vertical-align: -0.05em;
+}
+
+/* Marquee for accreditation logos */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee 38s linear infinite;
+  width: max-content;
+}
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Elements animated by GSAP stay visible when JS or motion is off */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee-track {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Program pages carry a fixed mobile booking bar: lift the assistant launcher above it */
+@media (max-width: 1023.98px) {
+  body:has([data-booking-bar]) .assistant-container {
+    bottom: 96px !important;
+  }
+}
+
+/* ── Opening title ─────────────────────────────────────────── */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  visibility: hidden;
+}
+html.intro-active .intro {
+  visibility: visible;
+  pointer-events: auto;
+  /* safety net: never trap the page if scripts fail */
+  animation: intro-failsafe 0s linear 6s forwards;
+}
+html.intro-skip .intro { display: none; }
+html.intro-active, html.intro-active body { overflow: hidden; }
+@keyframes intro-failsafe { to { visibility: hidden; pointer-events: none; } }
+
+.intro-panel {
+  position: absolute;
+  inset: -20% -10%;
+  background: var(--navy-950);
+}
+/* the seam runs parallel to the N's gold diagonal */
+.intro-panel-a { clip-path: polygon(0 0, 44% 0, 56% 100%, 0 100%); }
+.intro-panel-b { clip-path: polygon(44% 0, 100% 0, 100% 100%, 56% 100%); }
+.intro-seam {
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: 50%;
+  width: 2px;
+  background: linear-gradient(to bottom, transparent, var(--gold-300) 20%, var(--gold-400) 80%, transparent);
+  transform: translateX(-50%) rotate(-11deg) scaleY(0);
+  transform-origin: top center;
+  box-shadow: 0 0 24px rgba(217, 180, 90, 0.6);
+}
+.intro-mark {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.75rem;
+  color: #fff;
+}
+.intro-n { width: clamp(84px, 11vw, 128px); height: auto; overflow: visible; }
+.intro-words { display: flex; flex-direction: column; align-items: center; gap: 0.35rem; }
+.intro-mask { display: block; overflow: hidden; padding-block: 0.12em; }
+.intro-name {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(1.9rem, 4vw, 2.75rem);
+  line-height: 1.15;
+}
+.intro-tag {
+  display: block;
+  font-size: clamp(0.85rem, 1.4vw, 1rem);
+  color: var(--gold-300);
+  letter-spacing: 0.02em;
+}
+.intro-rule {
+  display: block;
+  width: min(220px, 50vw);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-400), transparent);
+  transform: scaleX(0);
+}
+/* first paint of the intro: everything still undrawn, so hydration never flashes the finished logo */
+html.intro-active [data-n-left] { clip-path: inset(100% 0 0 0); }
+html.intro-active [data-n-slash] { clip-path: inset(0 100% 100% 0); }
+html.intro-active [data-n-right] { clip-path: inset(0 0 100% 0); }
+html.intro-active [data-intro-word] { visibility: hidden; }
+
+/* hero words travel inside their own mask */
+.hero-word-mask { padding-block: 0.3em; margin-block: -0.3em; padding-inline: 0.06em; margin-inline: -0.06em; }
+.split-line-mask { padding-block: 0.22em; margin-block: -0.22em; }
+
+/* ── Hover and press layer ─────────────────────────────────── */
+:is(a, button)[class*="rounded-full"] { transition-property: color, background-color, border-color, box-shadow, scale; }
+:is(a, button)[class*="rounded-full"]:active:not(:disabled) { scale: 0.97; transition-duration: 0.12s; }
+.link-draw { background: linear-gradient(currentColor, currentColor) no-repeat 100% 100% / 0 1px; transition: background-size 0.5s var(--ease-out); }
+.link-draw:hover { background-size: 100% 1px; background-position: 0 100%; }
+[dir="rtl"] .link-draw:hover { background-position: 100% 100%; }
+
+/* method chapters: the step being read takes the gold */
+[data-chapter] { transition: opacity 0.6s var(--ease-out); }
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  [data-chapter]:not([data-active]) { opacity: 0.38; }
+}
+[data-chapter][data-active] .chapter-num { color: var(--gold-300); }
+
+/* testimonials: one drifting row */
+.testimonial-track { animation-duration: 70s; }
+@media (prefers-reduced-motion: reduce) {
+  [data-testimonials] .marquee { overflow-x: auto; }
+}
+
+/* hero arch behind the portrait: theme-aware, gold-edged */
+.hero-arch {
+  border-radius: 999px 999px 1.75rem 1.75rem;
+  background: linear-gradient(180deg, #fbf6ea 0%, #f3e6c4 100%);
+  box-shadow: inset 0 0 0 1px rgb(217 180 90 / 0.55);
+}
+.hero-arch-line {
+  position: absolute;
+  inset: 14px 14px 0;
+  border: 1px solid rgb(217 180 90 / 0.6);
+  border-bottom: 0;
+  border-radius: 999px 999px 0 0;
+}
+html.dark .hero-arch {
+  background: linear-gradient(180deg, #13284a 0%, #0b1a31 100%);
+  box-shadow: inset 0 0 0 1px rgb(217 180 90 / 0.3);
+}
+html.dark .hero-arch-line { border-color: rgb(217 180 90 / 0.25); }
